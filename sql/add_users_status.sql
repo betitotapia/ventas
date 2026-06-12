@@ -1,0 +1,3 @@
+ALTER TABLE users
+  ADD COLUMN status TINYINT(1) NOT NULL DEFAULT 1 AFTER is_admin;
+

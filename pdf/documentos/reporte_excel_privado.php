@@ -1,0 +1,45 @@
+<?php
+session_start();
+if (!isset($_SESSION['user_login_status']) AND $_SESSION['user_login_status'] != 1) {
+    header("location: ../../login.php");
+    exit;
+}
+
+include("../../config/db.php");
+include("../../config/conexion.php");
+
+//Archivo de funciones PHP
+include("../../funciones.php");
+require_once(dirname(__FILE__).'/xlsx_helper.php');
+
+
+		$fecha_inicio=date("Y-m-d", strtotime($_GET['fecha_inicio']));
+        $fecha_fin=date("Y-m-d", strtotime($_GET['fecha_fin']));
+
+	
+      if($_GET['id_cliente']==""|| $_GET['id_cliente']==0){
+			$consulta="";
+
+		}else{
+			
+			$id_cliente=$_GET['id_cliente'];
+			$consulta="AND facturas.id_cliente=".$id_cliente;
+	
+		}
+		 
+		$usuario = $_SESSION['user_id'];
+		$sql_reporte="SELECT * FROM  detalle_factura  INNER JOIN facturas ON detalle_factura.numero_factura=facturas.numero_factura 
+		INNER JOIN inve01 ON detalle_factura.id_producto = inve01.id_producto where detalle_factura.id_vendedor=facturas.id_vendedor
+		$consulta AND facturas.date_create >= '$fecha_inicio' AND facturas.date_create < '$fecha_fin'";
+       $query_servicio=mysqli_query($con,$sql_reporte);
+    
+       $file="reporte_h_privado_del ".$fecha_inicio."al".$fecha_fin.".xlsx";
+       ob_start();
+       include(dirname('__FILE__').'/res/reporte_excel_privado_html.php');
+       $html = ob_get_clean();
+       output_xlsx_from_html($file, $html);
+
+			?>
+			
+			<?php
+            ?>
