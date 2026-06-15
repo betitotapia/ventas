@@ -40,7 +40,7 @@
            LIMIT 50";
 			$query=mysqli_query($con, $sql);
 			$opciones_almacen = "<option selected=\"selected\" value=\"\">Almacen</option>";
-			$sql_almacen="SELECT * FROM almacenes01";
+			$sql_almacen="SELECT * FROM almacenes01 ORDER BY clave ASC";
 			$query_almacen= mysqli_query($con, $sql_almacen);
 			while($row_alm=mysqli_fetch_array($query_almacen))
 			{

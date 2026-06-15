@@ -121,6 +121,7 @@ Content-Type: application/json
 ```
 
 La API calcula `numero_factura/numero_remision` por vendedor y recalcula `total_venta` desde las partidas usando el IVA de `perfil`.
+Para `POST /remisiones`, `partidas` es obligatorio y debe incluir al menos un producto.
 
 ### Editar encabezado
 

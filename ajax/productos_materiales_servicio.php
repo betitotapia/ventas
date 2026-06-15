@@ -24,7 +24,7 @@ if ($action == 'ajax') {
     }
 
     $opciones_almacen = "<option selected=\"selected\" value=\"\">Selecciona almacen</option>";
-    $sql_almacen = "SELECT clave, descripcion FROM almacenes01";
+    $sql_almacen = "SELECT clave, descripcion FROM almacenes01 order by clave asc";
     $query_almacen = mysqli_query($con, $sql_almacen);
     while ($row_alm = mysqli_fetch_array($query_almacen)) {
         $descripcion_almacen = $row_alm['descripcion'];

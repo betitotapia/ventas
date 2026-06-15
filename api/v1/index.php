@@ -326,6 +326,14 @@ function createRemision($db, $user, $body)
     assertExists($db, 'clientes', 'id_cliente', $idCliente, 'Cliente no encontrado.');
     assertExists($db, 'users', 'user_id', $idVendedor, 'Vendedor no encontrado.');
 
+    if (!isset($body['partidas']) || !is_array($body['partidas']) || count($body['partidas']) === 0) {
+        ApiResponse::error('partidas es requerido y debe incluir al menos un producto.', 422);
+    }
+
+    foreach ($body['partidas'] as $index => $partida) {
+        validateRemisionPartidaBody($db, $partida, 'partidas[' . $index . ']');
+    }
+
     $numeroFactura = isset($body['numero_factura']) ? intval($body['numero_factura']) : nextNumeroRemision($db, $idVendedor);
     $fechaFactura = isset($body['fecha_factura']) ? normalizeDate($body['fecha_factura']) : date('Y-m-d');
     $compra = optionalString($body, 'compra');
@@ -577,18 +585,12 @@ function remisionPartidas($db, $remision)
 
 function insertRemisionPartida($db, $idFactura, $numeroFactura, $idVendedor, $body)
 {
+    validateRemisionPartidaBody($db, $body, 'partida');
+
     $idProducto = requiredInt($body, 'id_producto');
     $producto = findProductoRow($db, $idProducto);
-    if (!$producto) {
-        ApiResponse::error('Producto no encontrado.', 404);
-    }
-
     $cantidad = requiredInt($body, 'cantidad');
     $precioVenta = requiredFloat($body, 'precio_venta');
-
-    if ($cantidad <= 0 || $precioVenta < 0) {
-        ApiResponse::error('cantidad debe ser mayor a 0 y precio_venta no puede ser negativo.', 422);
-    }
 
     $sku = isset($body['sku']) ? $body['sku'] : $producto['clave'];
     $referencia = isset($body['referencia']) ? $body['referencia'] : $producto['clave_alterna'];
@@ -608,6 +610,33 @@ function insertRemisionPartida($db, $idFactura, $numeroFactura, $idVendedor, $bo
     }
 
     $stmt->close();
+}
+
+function validateRemisionPartidaBody($db, $body, $prefix)
+{
+    if (!is_array($body)) {
+        ApiResponse::error($prefix . ' debe ser un objeto JSON.', 422);
+    }
+
+    $idProducto = requiredInt($body, 'id_producto');
+    if (!findProductoRow($db, $idProducto)) {
+        ApiResponse::error($prefix . '.id_producto no existe.', 404);
+    }
+
+    $cantidad = requiredInt($body, 'cantidad');
+    $precioVenta = requiredFloat($body, 'precio_venta');
+
+    if ($cantidad <= 0) {
+        ApiResponse::error($prefix . '.cantidad debe ser mayor a 0.', 422);
+    }
+
+    if ($precioVenta < 0) {
+        ApiResponse::error($prefix . '.precio_venta no puede ser negativo.', 422);
+    }
+
+    if (isset($body['caducidad']) && trim($body['caducidad']) !== '') {
+        normalizeDate($body['caducidad']);
+    }
 }
 
 function recalculateRemisionTotal($db, $idFactura)
