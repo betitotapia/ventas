@@ -39,7 +39,7 @@
              clave ASC
            LIMIT 50";
 			$query=mysqli_query($con, $sql);
-			$opciones_almacen = "<option selected=\"selected\" value=\"\">Almacen</option>";
+			$opciones_almacen = "<option selected=\"selected\" value=\"Sin asignacion\">Sin asignación</option>";
 			$sql_almacen="SELECT * FROM almacenes01 ORDER BY clave ASC";
 			$query_almacen= mysqli_query($con, $sql_almacen);
 			while($row_alm=mysqli_fetch_array($query_almacen))
@@ -69,7 +69,8 @@
 						?>
 						<td class="picker-storage-cell">
 						<select class="col-md-auto column-font-small picker-storage-input" id="almacen_<?php echo $id_producto; ?>">
-							<?php echo $opciones_almacen; ?>
+						<!-- <option selected="selected" value="Sin Asignacion">Sin Asignación</option>						 -->
+						<?php echo $opciones_almacen; ?>
 								</select>
 							</td>
 						<td class='picker-lote-cell'>

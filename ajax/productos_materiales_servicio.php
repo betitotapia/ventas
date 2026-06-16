@@ -23,7 +23,7 @@ if ($action == 'ajax') {
         $opciones_procedimiento .= "<option value='".htmlspecialchars($clvsi, ENT_QUOTES)."'>".htmlspecialchars($clvsi, ENT_QUOTES)."</option>";
     }
 
-    $opciones_almacen = "<option selected=\"selected\" value=\"\">Selecciona almacen</option>";
+    $opciones_almacen = "<option selected=\"selected\" value=\"Sin asignacion\">Sin asignación</option>";
     $sql_almacen = "SELECT clave, descripcion FROM almacenes01 order by clave asc";
     $query_almacen = mysqli_query($con, $sql_almacen);
     while ($row_alm = mysqli_fetch_array($query_almacen)) {
@@ -85,6 +85,7 @@ if ($action == 'ajax') {
                   <td class="column-font-small picker-product-name"><?php echo $descripcion; ?></td>
                   <td>
                     <select class="form-control picker-storage-input" id="almacen_<?php echo $id_producto; ?>">
+                      <!-- <option selected="selected" value="Sin Asignacion">Sin asignacion</option> -->
                       <?php echo $opciones_almacen; ?>
                     </select>
                   </td>
