@@ -100,6 +100,7 @@
 		  var material = $("#material").val();
 		  var pago = $("#pago").val();
 		  var d_factura = $("#d_factura").val();
+		  var linea_remision = $("#linea_remision").val();
 		  var observaciones = $("#observaciones").val();
 
 		  if (id_cliente==""){
@@ -107,7 +108,7 @@
 			  $("#nombre_cliente").focus();
 			  return false;
 		  }
-		  VentanaCentrada('./pdf/documentos/factura_pdf.php?id_cliente='+id_cliente+'&id_vendedor='+id_vendedor+'&letra_ventas='+letra_ventas+'&fecha='+fecha+'&compra='+compra+'&cotizacion='+cotizacion+'&doctor='+doctor+'&paciente='+paciente+'&material='+material+'&pago='+pago+'&d_factura='+d_factura+'&observaciones='+observaciones);
+		  VentanaCentrada('./pdf/documentos/factura_pdf.php?id_cliente='+encodeURIComponent(id_cliente)+'&id_vendedor='+encodeURIComponent(id_vendedor)+'&letra_ventas='+encodeURIComponent(letra_ventas)+'&fecha='+encodeURIComponent(fecha)+'&compra='+encodeURIComponent(compra)+'&cotizacion='+encodeURIComponent(cotizacion)+'&doctor='+encodeURIComponent(doctor)+'&paciente='+encodeURIComponent(paciente)+'&material='+encodeURIComponent(material)+'&pago='+encodeURIComponent(pago)+'&d_factura='+encodeURIComponent(d_factura)+'&linea_remision='+encodeURIComponent(linea_remision)+'&observaciones='+encodeURIComponent(observaciones));
 	 	});
 		
 		$( "#guardar_cliente" ).submit(function( event ) {

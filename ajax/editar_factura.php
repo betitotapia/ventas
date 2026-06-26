@@ -29,9 +29,7 @@
  		$material=$_POST['material'];
 		$pago=$_POST['pago'];
 		$d_factura=$_POST['d_factura'];
-		if (empty($linea_remision=$_POST['linea_remision'])){
-			$linea_remision="";
-		}
+		$linea_remision=$_POST['linea_remision'] ?? "";
 		if (empty($observaciones=$_POST['observaciones'])){
 			$observaciones="";
 		}

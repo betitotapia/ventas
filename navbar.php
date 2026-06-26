@@ -16,6 +16,7 @@ if (isset($title)) {
     if ($is_admin == 4 || $is_admin == 1 || $is_admin == 3) {
         $nav_items[] = array('href' => 'reporte_materiales.php', 'label' => 'Materiales', 'icon' => 'bx-layer', 'active' => $active_materiales);
         $nav_items[] = array('href' => 'consumo_consignas.php', 'label' => 'Consignas', 'icon' => 'bx-transfer-alt', 'active' => $active_consignas);
+          $nav_items[] = array('href' => 'almacenes.php', 'label' => 'Almacen', 'icon' => 'bx-store', 'active' => $active_almacen);
     } else {
         $nav_items[] = array('href' => 'reporte_materiales.php', 'label' => 'Materiales', 'icon' => 'bx-layer', 'active' => $active_materiales);
         $nav_items[] = array('href' => 'clientes.php', 'label' => 'Clientes', 'icon' => 'bx-id-card', 'active' => $active_clientes);

@@ -79,6 +79,7 @@
 			  <td></td>
 			  <td></td>
               <td></td>
+              <td></td>
 			  <td colspan="3" style="font-size:8px; font-weight: bold; width:25%; text-align:right;"><span>SUBTOTAL <?php echo $simbolo_moneda;?></span> </td>
 		    <td style="font-size:8px;width: 15%; text-align: right;"> <?php echo number_format($subtotal,2);?></td>
             <td></td>
@@ -88,6 +89,7 @@
 	  <td></td>
 	  <td></td>
 	  <td></td>
+      <td></td>
       <td></td>
 		  <td colspan="3" style="font-size:8px; font-weight: bold; width: 25%; text-align: right;">IVA (<?php echo $impuesto; ?>)% <?php echo $simbolo_moneda;?> </td>
 		  <td style="font-size:8px;width: 15%; text-align: right;"> <?php echo number_format($total_iva,2);?></td>
@@ -99,6 +101,7 @@
 	  <td></td>
 	  <td></td>
       <td></td>
+        <td></td>
 		  <td colspan="3" style="font-size:8px; font-weight: bold; width: 25%; text-align: right;">TOTAL <?php echo $simbolo_moneda;?> </td>
 		  <td style="font-size:8px;width: 15%; text-align: right;"> <?php echo number_format($total_factura,2);?></td>
           <td></td>

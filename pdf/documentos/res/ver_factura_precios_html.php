@@ -104,6 +104,7 @@ table.page_footer {width: 100%; border: none; background-color: white; padding: 
 		   $material = $row['material'];
 		   $pago = $row['pago'];
 		   $d_factura = $row['d_factura'];
+		   $linea_remision = $row['linea_remision'];
 		   $observaciones = $row['observaciones'];
 		   
 				
@@ -143,6 +144,7 @@ table.page_footer {width: 100%; border: none; background-color: white; padding: 
            <td style="width:25%;" class='midnight-blue'>Material de:</td>
 		   <td style="width:20%;" class='midnight-blue'>Condiciones de pago</td>
 		   <td style="width:20%;" class='midnight-blue'>Requiere Factura</td>
+		   <td style="width:20%;" class='midnight-blue'>Linea de remisiÃ³n</td>
 		   <td style="width:20%;" class='midnight-blue'>Observaciones:</td>
 
 		 
@@ -152,6 +154,7 @@ table.page_footer {width: 100%; border: none; background-color: white; padding: 
 		   		   	  <td style="width:20%;"><?php echo $material;?></td>
 					  <td style="width:20%;"><?php echo $pago;?></td>
 					  <td style="width:20%;"><?php echo $d_factura;?></td>
+					  <td style="width:20%;"><?php echo $linea_remision;?></td>
 					  <td style="width:20%;"><?php echo $observaciones;?></td>
         </tr>
 	 </table>

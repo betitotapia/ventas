@@ -37,7 +37,7 @@
 	$material=($_GET['material']);
 	$pago=($_GET['pago']);
 	$d_factura=($_GET['d_factura']);
-	$linea_remision=($_GET['linea_remision']);
+	$linea_remision=($_GET['linea_remision'] ?? '');
 	$observaciones=($_GET['observaciones']);
 	
 	//-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------$condiciones=mysqli_real_escape_string($con,(strip_tags($_REQUEST['condiciones'], ENT_QUOTES)));
@@ -57,5 +57,4 @@
 	factura=document.getElementById("numero_factura").value;
 	toPdf(letra,factura)
 </script>
-
 

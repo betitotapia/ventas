@@ -32,11 +32,11 @@
   
     <td style="margin-left:5%; width:50%; color: #000000;font-size:9px;">
      <b>UBICACIÓN:</b> <?php echo $ubicacion//get_row('perfil','telefono', 'id_perfil', 1);?><br>
-     <b>NOMBRE DEL PACIENTE:</b> <?php echo strtoupper($paterno)." ".strtoupper($materno)." ".strtoupper($nombre_paciente)//get_row('perfil','email', 'id_perfil', 1);?><br>
+     <b>NOMBRE DEL PACIENTE:</b> <?php echo strtoupper($paterno ?? '')." ".strtoupper($materno ?? '')." ".strtoupper($nombre_paciente ?? '')//get_row('perfil','email', 'id_perfil', 1);?><br>
      <b>CURP DEL PACIENTE:</b> <?php echo $curp; ?><br>
-     <b>NOMBRE DEL PROCEDIMIENTO:</b> <?php echo strtoupper($nombre_cirugia);?><br>
-     <b>No. DE CONTRATO:</b><?php echo strtoupper($contrato);?><br>
-     <b>CIE 10:</b> <?php echo strtoupper($cie);?><br>
+     <b>NOMBRE DEL PROCEDIMIENTO:</b> <?php echo strtoupper($nombre_cirugia ?? '');?><br>
+     <b>No. DE CONTRATO:</b><?php echo strtoupper($contrato ?? '');?><br>
+     <b>CIE 10:</b> <?php echo strtoupper($cie ?? '');?><br>
   </td>
     </table>
 
